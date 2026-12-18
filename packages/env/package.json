@@ -43,7 +43,7 @@
     "@standard-schema/spec": "^1.1.0",
     "@workkit/testing": "workspace:*",
     "arktype": "^2.2.5",
-    "valibot": "^1.5.0",
+    "valibot": "^1.6.0",
     "zod": "^4.6.5"
   },
   "peerDependencies": {
