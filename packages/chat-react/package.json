@@ -45,12 +45,15 @@
 		}
 	},
 	"devDependencies": {
-		"@types/react": "^18.3.31",
-		"@types/react-test-renderer": "^18.3.1",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/react": "^16.3.3",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
 		"@workkit/chat": "workspace:*",
 		"@workkit/testing": "workspace:*",
-		"react": "^18.3.1",
-		"react-test-renderer": "^18.3.1"
+		"happy-dom": "^21.0.4",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"keywords": [
 		"workkit",

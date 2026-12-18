@@ -61,6 +61,8 @@ describe("init command", () => {
 		it("includes standard dev dependencies", () => {
 			const pkg = JSON.parse(buildPackageJson("test", []));
 			expect(pkg.devDependencies.wrangler).toBeDefined();
+			expect(pkg.devDependencies.wrangler).toMatch(/^\^4\./);
+			expect(pkg.devDependencies["@cloudflare/workers-types"]).toMatch(/^\^5\./);
 			expect(pkg.devDependencies.typescript).toBeDefined();
 			expect(pkg.devDependencies.vitest).toBeDefined();
 		});
