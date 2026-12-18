@@ -1,6 +1,6 @@
+import { act, cleanup, render, renderHook } from "@testing-library/react";
 import React from "react";
-import { type ReactTestRenderer, act, create } from "react-test-renderer";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { type ChatDebugSocket, type UseChatDebugFramesResult, useChatDebugFrames } from "../src";
 
 class MockSocket implements ChatDebugSocket {
@@ -31,29 +31,16 @@ class MockSocket implements ChatDebugSocket {
 	}
 }
 
+afterEach(cleanup);
+
 function mountHook(socket: MockSocket, options?: Parameters<typeof useChatDebugFrames>[1]) {
-	let latest: UseChatDebugFramesResult | undefined;
-	let renderer: ReactTestRenderer;
-
-	function TestComponent() {
-		latest = useChatDebugFrames(socket, options);
-		return null;
-	}
-
-	act(() => {
-		renderer = create(React.createElement(TestComponent));
-	});
+	const hook = renderHook(() => useChatDebugFrames(socket, options));
 
 	return {
-		get result() {
-			if (!latest) throw new Error("hook did not render");
-			return latest;
+		get result(): UseChatDebugFramesResult {
+			return hook.result.current;
 		},
-		unmount: () => {
-			act(() => {
-				renderer.unmount();
-			});
-		},
+		unmount: () => hook.unmount(),
 	};
 }
 
@@ -62,7 +49,6 @@ function mountTwoHooks(socket: MockSocket) {
 	let second: UseChatDebugFramesResult | undefined;
 	let showFirst = true;
 	let showSecond = true;
-	let renderer: ReactTestRenderer;
 
 	function FirstHook() {
 		first = useChatDebugFrames(socket);
@@ -83,9 +69,7 @@ function mountTwoHooks(socket: MockSocket) {
 		);
 	}
 
-	act(() => {
-		renderer = create(React.createElement(TestComponent));
-	});
+	const view = render(React.createElement(TestComponent));
 
 	return {
 		get first() {
@@ -97,22 +81,14 @@ function mountTwoHooks(socket: MockSocket) {
 			return second;
 		},
 		unmountFirst: () => {
-			act(() => {
-				showFirst = false;
-				renderer.update(React.createElement(TestComponent));
-			});
+			showFirst = false;
+			view.rerender(React.createElement(TestComponent));
 		},
 		unmountSecond: () => {
-			act(() => {
-				showSecond = false;
-				renderer.update(React.createElement(TestComponent));
-			});
+			showSecond = false;
+			view.rerender(React.createElement(TestComponent));
 		},
-		unmount: () => {
-			act(() => {
-				renderer.unmount();
-			});
-		},
+		unmount: () => view.unmount(),
 	};
 }
 

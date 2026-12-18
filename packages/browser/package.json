@@ -46,7 +46,7 @@
 		}
 	},
 	"devDependencies": {
-		"@cloudflare/puppeteer": "^1.4.0",
+		"@cloudflare/puppeteer": "^3.0.0",
 		"@workkit/testing": "workspace:*"
 	},
 	"keywords": [
