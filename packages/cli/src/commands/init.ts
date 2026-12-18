@@ -84,10 +84,10 @@ export function resolveProjectName(options: InitOptions, dir: string): string {
 export function buildPackageJson(name: string, features: Feature[]): string {
 	const deps: Record<string, string> = {};
 	const devDeps: Record<string, string> = {
-		wrangler: "^3.0.0",
+		wrangler: "^4.176.0",
 		typescript: "^5.7.0",
 		vitest: "^3.0.0",
-		"@cloudflare/workers-types": "^4.20250310.0",
+		"@cloudflare/workers-types": "^5.20261216.1",
 	};
 
 	// Always include types and errors
