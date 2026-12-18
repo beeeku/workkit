@@ -11,7 +11,9 @@ parse differently:
 - Duplicate single-value headers (`Subject`, `From`, `Message-ID`, ...) now
   resolve to the **first** occurrence instead of the last.
 - `To`, `Cc`, `Bcc` and `Reply-To` recipients are returned in document order
-  instead of reversed, so `ParsedEmail.to` lists addresses as written.
+  instead of reversed, so `ParsedEmail.to` lists addresses in the order they
+  appear. Recipients without an address (RFC 5322 group syntax) still map to
+  an empty string, as before.
 - Folded header values keep the whitespace that folding introduced instead of
   collapsing every run to a single space.
 - `postal-mime` 4.x requires Node.js 20 or newer when it runs outside the

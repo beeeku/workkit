@@ -35,7 +35,7 @@ workkit/
 ## Prerequisites
 
 - [Bun](https://bun.sh) >= 1.2.0 (package manager and runtime)
-- Node.js >= 18 (for some tooling)
+- Node.js >= 22.19 (required by `wrangler`; CI and the release workflow run on Node 22)
 - Git
 
 ## Getting Started
